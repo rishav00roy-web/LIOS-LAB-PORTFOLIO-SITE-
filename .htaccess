@@ -1,0 +1,14 @@
+# Hide the deploy's Git metadata and repo docs from visitors
+RedirectMatch 404 /\.git
+RedirectMatch 404 /README\.md$
+
+# Long-lived caching for static assets
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType video/mp4 "access plus 30 days"
+  ExpiresByType video/webm "access plus 30 days"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
