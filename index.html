@@ -7,6 +7,10 @@
 <link rel="icon" type="image/png" href="brand/favicon.png">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <meta name="theme-color" content="#0b0b0b">
+<meta property="og:title" content="Lios lab">
+<meta property="og:description" content="Design, engineering and security studio.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A cinematic black and white studio portfolio for Lios lab. A gooey preloader with a counter opens onto a grey hero with a tilted portrait card and a giant slanted LIOS wordmark, a WORK capsule that grows into a black portal, a reel of curved project cards, a manifesto, a services grid, a process band, a team grid, a chess photo that expands into a project enquiry form, and a rounded footer with a huge wordmark. It reads as a design and engineering studio site. Images and copy are placeholders.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -176,7 +180,7 @@ button,input,textarea{font:inherit}
 .step ul{list-style:none;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;padding:0}
 .step li{border:1px solid #3a3a38;border-radius:99px;padding:5px 10px;color:#d8d8d3}
 .prl_media{display:block;margin-top:16px;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#d1d1d1;transform-origin:50% 0;will-change:transform,opacity}
-.prl_media svg{display:block;width:100%;height:100%;filter:grayscale(1)}
+.prl_media img{display:block;width:100%;height:100%;object-fit:cover}
 @media(max-height:820px) and (min-width:768px){.prl_media{aspect-ratio:2/1}.step p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
 @media(max-width:767px){.prl_stage{position:relative}.prl_rail{padding-left:44px}.prl_track{position:absolute;left:0;top:0;bottom:0;width:24px;height:auto}
 .prl_ghost,.prl_line{left:50%;right:auto;top:var(--prl-y0,0px);bottom:var(--prl-y1,0px);width:1px;height:auto}.prl_line{transform-origin:50% 0;transform:scaleY(0)}
@@ -544,16 +548,16 @@ const svc=[['Web Development','Modern, responsive, high-performance websites wit
 ['Full-Stack Development','Complete web applications with scalable frontends, backend systems, APIs and database integration.'],
 ['UI Development &amp; Website Redesign','Turning ideas and existing sites into refined, intuitive and engaging digital experiences.'],
 ['Dashboard &amp; Admin Panel Development','Functional dashboards and admin panels with structured data, clear interfaces and efficient workflows.']];
-$('cards').innerHTML=svc.map(([h,p],i)=>`<article class="sc"><button type="button" aria-label="${h.replace('&amp;','and')}"><div><h4>${h}</h4><span class="num">( 0${i+1} — 04 )</span></div><p>${p}</p><div class="sbot"><span class="more">Read more <span aria-hidden="true">↗</span></span><div class="vis">${i===0?'<img src="img/svc-web.webp" alt="" loading="lazy" decoding="async">':abstract(40+i*3,i%2==0)+'<span class="tag" style="left:6px;bottom:6px">Placeholder</span>'}</div></div></button></article>`).join('');
+$('cards').innerHTML=svc.map(([h,p],i)=>`<article class="sc"><button type="button" aria-label="${h.replace('&amp;','and')}"><div><h4>${h}</h4><span class="num">( 0${i+1} — 04 )</span></div><p>${p}</p><div class="sbot"><span class="more">Read more <span aria-hidden="true">↗</span></span><div class="vis"><img src="img/svc-${['web','fullstack','ui','dashboard'][i]}.webp" alt="" loading="lazy" decoding="async"></div></div></button></article>`).join('');
 const scs=[...document.querySelectorAll('.sc')];
 
 const steps=[['Discover','Workshops, audits and research to agree goals, scope and what success looks like.',['Workshops','Audit','Roadmap']],
 ['Design','Flows, interfaces and a design system, tested with real users before a line of code.',['UX','UI','Prototypes']],
 ['Build','Production-grade engineering with weekly releases you can click through.',['Frontend','Backend','QA']],
 ['Secure &amp; grow','Security reviews, launch, monitoring and ongoing improvement after go-live.',['Pen testing','Launch','Support']]];
-$('steps').innerHTML=steps.map(([h,p,t],i)=>`<li class="step"><span class="prl_num" aria-hidden="true">0${i+1}</span><h3><span class="vh">Step ${i+1}: </span>${h}</h3><p>${p}</p><ul>${t.map(x=>`<li>${x}</li>`).join('')}</ul><span class="prl_media" aria-hidden="true">${scene([1,2,0,3][i],i*3+2)}</span></li>`).join('');
+$('steps').innerHTML=steps.map(([h,p,t],i)=>`<li class="step"><span class="prl_num" aria-hidden="true">0${i+1}</span><h3><span class="vh">Step ${i+1}: </span>${h}</h3><p>${p}</p><ul>${t.map(x=>`<li>${x}</li>`).join('')}</ul><span class="prl_media" aria-hidden="true"><img src="img/proc-${['discover','design','build','secure'][i]}.webp" alt="" loading="lazy" decoding="async"></span></li>`).join('');
 $('hiList').innerHTML=projects.map(p=>`<li><a class="hi_name" href="${p.u}" target="_blank" rel="noopener" data-image="work/${p.img}.webp">${p.t}<small>${p.m.replace(/^Featured · /,'').replace(/ · \d{4}$/,'')}</small></a></li>`).join('');
-$('frame').innerHTML='<img src="img/lets-build.webp" alt="A person in a dark coat sitting on a bench, facing a blank white studio wall, a green cup beside them" loading="lazy" decoding="async">';
+$('frame').innerHTML='<img src="img/lets-build.webp" alt="Two people in silhouette playing chess at a small table in a bright, empty studio" loading="lazy" decoding="async">';
 $('cform').addEventListener('submit',e=>{e.preventDefault();$('sent').textContent='Thanks. This form is a preview and does not send yet.';e.target.reset()});
 
 $('wm').innerHTML=[...'LIOS LAB'].map((c,i)=>`<span style="transition-delay:${i*50}ms">${c===' '?'&nbsp;':c}</span>`).join('');
