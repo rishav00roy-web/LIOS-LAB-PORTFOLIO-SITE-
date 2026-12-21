@@ -334,7 +334,9 @@ input,select,textarea{font-size:max(16px,1em)}
 .cap{background:rgba(209,209,209,.88);padding:8px 10px;margin:-8px 0 0 -10px}
 .scrim{background:linear-gradient(0deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.46) 26%,rgba(0,0,0,.1) 50%,rgba(0,0,0,0) 62%)}
 .ov{text-shadow:0 2px 16px rgba(0,0,0,.6)}
-.rc{border-radius:50% / calc(var(--bend,0%) + var(--vb,0%))}
+.rc{border-radius:6px}
+.pst{inset:0}
+@media(max-width:700px){.rc{aspect-ratio:auto;background:#0d0d0d}.pst{position:relative;aspect-ratio:16/9}.rc .scrim{display:none}.ov{position:static;padding:16px 16px 20px;text-shadow:none}}
 @media(max-width:700px){.scrim{background:linear-gradient(0deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.85) 40%,rgba(0,0,0,.5) 65%,rgba(0,0,0,.1) 100%)}}
 .cta{min-height:44px;padding:10px 20px}
 .cta:active,.send:active,.pill:active,.start:active,.mbtn:active{transform:scale(.97)}
@@ -781,13 +783,10 @@ if(hasG&&!reduce){
   gsap.from('.reelhead h2 .ch',{yPercent:110,stagger:.03,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.reelhead',start:'top bottom'}});
   gsap.from('.reelhead p',{opacity:0,y:20,duration:1,scrollTrigger:{trigger:'.reelhead',start:'top bottom'}});
   document.querySelectorAll('.rc').forEach(rc=>{
-    gsap.fromTo(rc,{rotationX:24,scale:.9,'--bend':'9%'},{rotationX:0,scale:1,'--bend':'0%',ease:'none',scrollTrigger:S(rc,{start:'top bottom',end:'center center'})});
-    gsap.to(rc,{rotationX:-24,scale:.9,'--bend':'9%',ease:'none',immediateRender:false,scrollTrigger:S(rc,{start:'center center',end:'bottom top'})});
-    gsap.fromTo(rc.querySelector('.pst'),{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:S(rc,{start:'top bottom',end:'bottom top'})});
+    gsap.fromTo(rc,{scale:.92,opacity:.6},{scale:1,opacity:1,ease:'none',scrollTrigger:S(rc,{start:'top bottom',end:'top 45%'})});
     gsap.from(rc.querySelectorAll('.ov>*'),{y:24,opacity:0,stagger:.08,duration:.8,ease:'power3.out',scrollTrigger:{trigger:rc,start:'top 70%'}});
   });
 
-  const trk=$('track');let vb=0,vbs='';gsap.ticker.add(()=>{const t=Math.min(.045*Math.abs(lenis?lenis.velocity:0),1);vb+=(t-vb)*.12;const v=(vb*7).toFixed(1)+'%';if(v!==vbs){vbs=v;trk.style.setProperty('--vb',v)}});
 
   // bridge statement: words sharpen in while the black fades to paper
   gsap.to('#bridge .bw',{opacity:1,filter:'blur(0px)',y:0,stagger:.08,ease:'power2.out',scrollTrigger:S('#portal',{start:'top 60%',end:'bottom bottom'})});
