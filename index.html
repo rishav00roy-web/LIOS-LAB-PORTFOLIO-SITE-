@@ -393,6 +393,47 @@ input,select,textarea{font-size:max(16px,1em)}
 #reel.is-gl .track{position:relative;z-index:3}
 #reel.is-gl .rc{background:transparent;overflow:visible;border-radius:0}
 #reel.is-gl .pst video,#reel.is-gl .pst img,#reel.is-gl .scrim{opacity:0}
+
+/* ---- polish pass (Dec 2026): motion + shape tokens from Open Props, github.com/argyleink/open-props (MIT) ---- */
+:root{
+ --ease-out-3:cubic-bezier(0,0,.3,1);--ease-out-4:cubic-bezier(0,0,.1,1);--ease-out-5:cubic-bezier(0,0,0,1);
+ --ease-in-out-3:cubic-bezier(.5,0,.5,1);--ease-in-out-4:cubic-bezier(.7,0,.3,1);
+ --ease-spring-2:linear(0,.007,.029 2.2%,.118 4.7%,.625 14.4%,.826 19%,.902,.962,1.008 26.1%,1.041 28.7%,1.064 32.1%,1.07 36%,1.061 40.5%,1.015 53.4%,.999 61.6%,.995 71.2%,1);
+ --ease-spring-3:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1);
+ --dur-quick:120ms;--dur-moderate:180ms;--dur-modal:260ms;--dur-gentle:420ms;
+ --radius-1:2px;--radius-2:5px;--radius-3:1rem;--radius-round:1e5px;
+ --edge-dark:inset 0 0 0 1px rgba(255,255,255,.07);--edge-light:inset 0 0 0 1px rgba(9,9,9,.08)}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+/* one easing family for every hover/press state */
+.start,.send,.pill,.cta,.pills a,.sxo_tab,.sxo_close,.chips span,.social a,.fnb_link{transition-timing-function:var(--ease-out-3)!important;transition-duration:var(--dur-moderate)!important}
+.cta,.send,.pill{transition-property:background-color,color,border-color,opacity!important}
+.pills a{transition-property:background-color,color,transform!important;transition-timing-function:var(--ease-spring-2)!important;transition-duration:var(--dur-gentle)!important}
+.mmenu{transition:clip-path .7s var(--ease-in-out-4)!important}
+.gnav{transition:transform .5s var(--ease-out-5),color var(--dur-modal) var(--ease-out-3)!important}
+.gnav.is-hidden{transition:transform .36s var(--ease-in-out-4),color var(--dur-modal)!important}
+.dot{transition:width var(--dur-modal) var(--ease-spring-2),height var(--dur-modal) var(--ease-spring-2),margin var(--dur-modal) var(--ease-spring-2),opacity var(--dur-moderate)!important}
+/* service cards lift on hover like the reference, with a spring settle */
+.sc{transition:background-color .35s var(--ease-out-4),border-color .35s var(--ease-out-4)!important;border-radius:var(--radius-2)}
+.sc button{transition:transform .5s var(--ease-spring-2);border-radius:inherit}
+.sc:hover button,.sc:focus-within button{transform:translateY(-4px)}
+.sc .vis{border-radius:var(--radius-1);box-shadow:var(--edge-dark)}
+.sc .vis img{transition:transform .9s var(--ease-out-4)}
+.sc:hover .vis img{transform:scale(1.04)}
+/* crisp hairline edges on media so images don't bleed into the background */
+.ti,.prl_media,.hi_frame,.sxo_vis div,.frame{position:relative}
+.ti::after,.prl_media::after,.hi_frame::after,.sxo_vis div::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:var(--edge-dark);pointer-events:none;z-index:2}
+.ti{border-radius:var(--radius-2)}
+.sxo_vis div{border-radius:var(--radius-2);border-color:transparent}
+.sxo_tab{border-radius:var(--radius-2)}
+.sxo_close{border-radius:var(--radius-round)}
+.frame{border-radius:var(--radius-2)}
+.fcard{box-shadow:var(--edge-light)}
+/* smoother "squircle" corners where the browser supports them */
+@supports (corner-shape:squircle){.sc,.ti,.prl_media,.hi_frame,.sxo_vis div,.fcard,.frame{corner-shape:squircle}.sc{border-radius:14px}.ti{border-radius:12px}.prl_media,.hi_frame{border-radius:28px}.fcard{border-radius:56px 56px 0 0}}
+/* focus rings follow the shape of what they sit on */
+:focus-visible{outline:2px solid var(--bolt,#6cc417);outline-offset:3px}
+.cta:focus-visible,.pill:focus-visible,.start:focus-visible,.pills a:focus-visible{border-radius:var(--radius-round)}
+@media (prefers-reduced-motion:reduce){.sc:hover button,.sc:focus-within button{transform:none}.sc:hover .vis img{transform:none}}
 /* mobile menu */
 .fnb_end{grid-column:3;justify-self:end;display:flex;align-items:center;gap:8px}
 .mbtn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}
@@ -630,15 +671,15 @@ precision highp float;in vec2 a_uv;uniform vec4 u_rect;uniform vec2 u_res;unifor
 void main(){v_uv=a_uv;float px=u_rect.x+a_uv.x*u_rect.z,py=u_rect.y+a_uv.y*u_rect.w;vec2 n=vec2(px/u_res.x*2.-1.,1.-py/u_res.y*2.);
 float bx=(.068+u_bend*.055)*u_str,by=(.048+u_bend*.04)*u_str;gl_Position=vec4(n.x*(1.+bx*n.y*n.y),n.y*(1.+by*n.x*n.x),0.,1.);}`),
   fs=sh(gl.FRAGMENT_SHADER,`#version 300 es
-precision mediump float;in vec2 v_uv;uniform sampler2D u_tex;uniform float u_scrim;out vec4 o;
-void main(){vec4 c=texture(u_tex,v_uv);float s=smoothstep(.4,1.,v_uv.y)*u_scrim;o=vec4(mix(c.rgb,vec3(0.),s),c.a);}`);
+precision mediump float;in vec2 v_uv;uniform sampler2D u_tex;uniform float u_scrim;uniform vec2 u_size;uniform float u_rad;out vec4 o;
+void main(){vec4 c=texture(u_tex,v_uv);float s=smoothstep(.4,1.,v_uv.y)*u_scrim;vec2 p=(v_uv-.5)*u_size,q=abs(p)-u_size*.5+u_rad;float d=length(max(q,0.))+min(max(q.x,q.y),0.)-u_rad;float a=1.-smoothstep(-.75,.75,d);o=vec4(mix(c.rgb,vec3(0.),s),c.a*a);}`);
   if(!vs||!fs)return null;const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;
   const uv=[],ix=[],NX=24,NY=16;for(let y=0;y<=NY;y++)for(let x=0;x<=NX;x++)uv.push(x/NX,y/NY);
   for(let y=0;y<NY;y++)for(let x=0;x<NX;x++){const a=y*(NX+1)+x,b=a+1,c=a+NX+1,d=c+1;ix.push(a,c,b,b,c,d)}
   const va=gl.createVertexArray();gl.bindVertexArray(va);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(uv),gl.STATIC_DRAW);
   const al=gl.getAttribLocation(pr,'a_uv');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);
-  const U=n=>gl.getUniformLocation(pr,n),uRect=U('u_rect'),uRes=U('u_res'),uBend=U('u_bend'),uStr=U('u_str'),uScr=U('u_scrim'),uTex=U('u_tex');
+  const U=n=>gl.getUniformLocation(pr,n),uRect=U('u_rect'),uRes=U('u_res'),uBend=U('u_bend'),uStr=U('u_str'),uScr=U('u_scrim'),uTex=U('u_tex'),uSize=U('u_size'),uRad=U('u_rad');
   const cards=[...document.querySelectorAll('.rc')].map(rc=>{const v=rc.querySelector('video'),box=rc.querySelector('.pst'),t=gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D,t);[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(([k,x])=>gl.texParameteri(gl.TEXTURE_2D,k,x));
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([10,10,10,255]));
@@ -653,7 +694,7 @@ void main(){vec4 c=texture(u_tex,v_uv);float s=smoothstep(.4,1.,v_uv.y)*u_scrim;
     gl.uniform2f(uRes,W,H);gl.uniform1f(uBend,k);gl.uniform1f(uStr,W<768?.65:1);gl.uniform1i(uTex,0);gl.uniform1f(uScr,W<701?0:.72);gl.activeTexture(gl.TEXTURE0);
     for(const c of cards){const b=c.box.getBoundingClientRect();if(b.bottom<-150||b.top>H+150)continue;gl.bindTexture(gl.TEXTURE_2D,c.t);
       if(c.v&&c.v.readyState>=2){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c.v);c.ready=true}
-      gl.uniform4f(uRect,b.left,b.top,b.width,b.height);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0)}}
+      gl.uniform4f(uRect,b.left,b.top,b.width,b.height);gl.uniform2f(uSize,b.width,b.height);gl.uniform1f(uRad,W<701?10:14);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0)}}
   if(!window.gsap){const loop=()=>{frame();requestAnimationFrame(loop)};requestAnimationFrame(loop)}
   return{frame};
 })();
