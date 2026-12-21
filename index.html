@@ -200,7 +200,7 @@ button,input,textarea{font:inherit}
 .hi_name{display:flex;align-items:baseline;gap:16px;color:inherit;text-decoration:none;font:500 clamp(30px,3.9vw,66px)/1.06 Inter,system-ui,sans-serif;letter-spacing:-.04em;white-space:nowrap;opacity:.14;will-change:opacity}
 .hi_name small{font-size:var(--t-xs);letter-spacing:.06em;text-transform:uppercase;color:#8d8d88;font-weight:400}
 .hi_card{position:absolute;right:var(--hi-m);top:0;width:calc(4*var(--hi-col) + 3*var(--hi-g));margin:0;pointer-events:none}
-.hi_frame{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:16px;background:#1c1c1b}
+.hi_frame{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:16px;background:#1c1c1b}
 .hi_img{--hi-ct:0%;--hi-cb:0%;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(var(--hi-ct) 0 var(--hi-cb) 0)}
 @media(max-width:767px){.hi_list{top:calc(var(--hi-m)*3 + 90px);transform:none}.hi_name{font-size:26px;white-space:normal}.hi_name small{display:none}.hi_card{top:auto;bottom:var(--hi-m);width:42vw}}
 
@@ -720,7 +720,7 @@ const steps=[['Discover','Workshops, audits and research to agree goals, scope a
 ['Build','Production-grade engineering with weekly releases you can click through.',['Frontend','Backend','QA']],
 ['Secure &amp; grow','Security reviews, launch, monitoring and ongoing improvement after go-live.',['Pen testing','Launch','Support']]];
 $('steps').innerHTML=steps.map(([h,p,t],i)=>`<li class="step"><span class="prl_num" aria-hidden="true">0${i+1}</span><h3><span class="vh">Step ${i+1}: </span>${h}</h3><p>${p}</p><ul>${t.map(x=>`<li>${x}</li>`).join('')}</ul><span class="prl_media" aria-hidden="true"><img src="img/proc-${['discover','design','build','secure'][i]}.webp" alt="" loading="lazy" decoding="async"></span></li>`).join('');
-$('hiList').innerHTML=projects.map(p=>`<li><a class="hi_name" href="${p.u}" target="_blank" rel="noopener" data-image="work/${p.img}.webp">${p.t}<small>${p.m.replace(/^Featured · /,'').replace(/ · \d{4}$/,'')}</small></a></li>`).join('');
+$('hiList').innerHTML=projects.map(p=>`<li><a class="hi_name" href="${p.u}" target="_blank" rel="noopener" data-image="work/${p.img}-poster.jpg">${p.t}<small>${p.m.replace(/^Featured · /,'').replace(/ · \d{4}$/,'')}</small></a></li>`).join('');
 $('frame').innerHTML='<img src="img/lets-build.webp" alt="Two people in silhouette playing chess at a small table in a bright, empty studio" loading="lazy" decoding="async">';
 $('cform').addEventListener('submit',e=>{e.preventDefault();$('sent').textContent='Thanks. This form is a preview and does not send yet.';e.target.reset()});
 
