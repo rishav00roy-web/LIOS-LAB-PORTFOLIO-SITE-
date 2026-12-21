@@ -142,7 +142,7 @@ button,input,textarea{font:inherit}
 .bridge{font:600 clamp(36px,6.4vw,104px)/.98 Inter,sans-serif;letter-spacing:-.045em;text-transform:uppercase;text-align:center;max-width:1300px;color:#fff;mix-blend-mode:difference}
 .bridge .bw{display:inline-block;opacity:.08;filter:blur(8px);transform:translateY(.25em)}
 .sh .ch{display:inline-block;will-change:transform}
-.shwrap{overflow:hidden;display:block}
+.shwrap{overflow:hidden;display:block;padding:.16em .04em .12em;margin:-.16em -.04em -.12em}
 
 /* about */
 #about{background:var(--paper);padding:clamp(64px,7vw,108px) clamp(24px,4.5vw,68px) clamp(56px,6vw,88px);overflow-x:clip}
@@ -1022,7 +1022,7 @@ if(hasG&&!reduce){
 
 
 if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
-  const dot=$('dot');
+  const dot=$('dot');dot.style.opacity=0;addEventListener('pointermove',e=>{if(e.pointerType!=='touch')dot.style.opacity=''},{once:true});document.documentElement.addEventListener('mouseleave',()=>dot.style.opacity=0);document.documentElement.addEventListener('mouseenter',()=>dot.style.opacity='');
   if(hasG){const qx=gsap.quickTo(dot,'x',{duration:.35,ease:'power3'}),qy=gsap.quickTo(dot,'y',{duration:.35,ease:'power3'});addEventListener('pointermove',e=>{qx(e.clientX);qy(e.clientY)})}
   else addEventListener('pointermove',e=>dot.style.transform=`translate(${e.clientX}px,${e.clientY}px)`);
   document.addEventListener('pointerover',e=>dot.classList.toggle('big',!!e.target.closest('a,button,.rc,.thumb,.chips label')));
